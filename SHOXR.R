@@ -48,6 +48,17 @@ cnv_data <- subset(positive_data, Variant %in% c("Heterozygous Deletion", "Homoz
 cnv_table <- table(cnv_data$Variant, cnv_data$severity)
 fisher.test(cnv_table)
 
+#relationship between SEQUENCE VARIANTS and severity
+#distinguish sequence variants from non-sequence variants
+positive_data$variant_status <- ifelse(positive_data$Variant %in% c("Heterozygous variant"),
+                                           "Sequence variant",
+                                           "Not sequence variant")
+
+#perform fisher test for relationship between duplications and phenotype; significant; p = 0.003827
+fisher.test(positive_data$variant_status, positive_data$Diagnosis)
+#perform fisher test for relationship between duplications and severity; significant; p = 0.01082
+fisher.test(positive_data$variant_status, positive_data$severity)
+
 #severity compared between deletions and sequence variants specifically
 vardel_data <- subset(positive_data, Variant %in% c("Heterozygous Deletion", "Homozygous and Heterozygous Deletion", "Heterozygous variant"))
 #perform fisher test; significant p = 0.04636
