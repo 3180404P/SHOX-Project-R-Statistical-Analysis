@@ -2,6 +2,9 @@
 library(readxl)
 data <- read_excel("/Users/niamhpeters/Desktop/Dissertation/SHOX_R.xlsx")
 data
+#load in required packages
+install.packages("dplyr")
+library(dplyr)
 # filter so only positive cases analysed
 positive_data <- subset(data, Result == "Positive")
 
@@ -65,10 +68,11 @@ gender_table <- table(positive_data$Sex, positive_data$Diagnosis)
 fisher.test(gender_table)
 
 # stats analysis to test if females show more severe phenotype to males
-#Order clinical severity (high to low): LWD -> SHOX-related disorder -> Short Stature -> Asymptomatic
+#reassign positive dataset to new dataset for modification
 severe_data <- positive_data
+#Order clinical severity (high to low): LWD -> SHOX-related disorder -> Short Stature -> Asymptomatic
 severe_data$Severity <- recode(
-  positive_data$Diagnosis,
+  severe_data$Diagnosis,
   "Asymptomatic" = 0,
   "Short Stature" = 1,
   "SHOX-related disorder" = 2,
