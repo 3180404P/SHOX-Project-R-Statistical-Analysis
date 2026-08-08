@@ -48,7 +48,7 @@ cnv_data <- subset(positive_data, Variant %in% c("Heterozygous Deletion", "Homoz
 cnv_table <- table(cnv_data$Variant, cnv_data$severity)
 fisher.test(cnv_table)
 
-#relationship between SEQUENCE VARIANTS and severity
+#relationship between POINT VARIANTS (referred here as sequence variants) and severity
 #distinguish sequence variants from non-sequence variants
 positive_data$variant_status <- ifelse(positive_data$Variant %in% c("Heterozygous variant"),
                                            "Sequence variant",
